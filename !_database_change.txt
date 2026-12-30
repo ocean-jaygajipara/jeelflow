@@ -6,6 +6,24 @@ Je loko Database ma changes kare e aa file ma query nakhvi or Table Create kare 
 ALTER TABLE `redeem_point_transactions` ADD `is_deleted` ENUM('Yes', 'No') NOT NULL DEFAULT 'No' AFTER `status`, ADD `created_by_id` INT(11) NULL DEFAULT NULL AFTER `is_deleted`, ADD `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_by_id`,ADD `updated_by_id` INT(11) NULL DEFAULT NULL AFTER `created_at`, ADD `updated_at` TIMESTAMP on update CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `updated_at`;
 ======================================> Local change <======================================
 
+~~~~~~~> 30-12-2026
+CREATE TABLE IF NOT EXISTS `redeem_feedback_review` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `company_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `redeem_user_id` int(11) DEFAULT NULL,
+  `review` text NOT NULL,
+  `attachment` varchar(255) DEFAULT NULL,
+  `status` enum('Active','Deactive') NOT NULL DEFAULT 'Active',
+  `is_deleted` enum('Yes','No') NOT NULL DEFAULT 'No',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_company_product` (`company_id`, `product_id`),
+  KEY `idx_company_user` (`company_id`, `redeem_user_id`),
+  KEY `idx_is_deleted` (`is_deleted`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 ======================================> Live change <======================================
 ~~~~~~~> 09-03-2026
 ALTER TABLE redeem_user_request_for_gift
