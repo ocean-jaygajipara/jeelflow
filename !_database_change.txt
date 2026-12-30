@@ -1,0 +1,77 @@
+
+
+Je loko Database ma changes kare e aa file ma query nakhvi or Table Create kare to Structure share karvu group mas
+
+
+ALTER TABLE `redeem_point_transactions` ADD `is_deleted` ENUM('Yes', 'No') NOT NULL DEFAULT 'No' AFTER `status`, ADD `created_by_id` INT(11) NULL DEFAULT NULL AFTER `is_deleted`, ADD `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_by_id`,ADD `updated_by_id` INT(11) NULL DEFAULT NULL AFTER `created_at`, ADD `updated_at` TIMESTAMP on update CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `updated_at`;
+======================================> Local change <======================================
+
+======================================> Live change <======================================
+~~~~~~~> 09-03-2026
+ALTER TABLE redeem_user_request_for_gift
+ADD COLUMN dispatch_image VARCHAR(500) NULL DEFAULT NULL AFTER dispatch_at;
+
+~~~~~~~> 19-02-2026
+-- FCM: device_token for redeem_user (single user single device)
+ALTER TABLE `redeem_user` 
+ADD COLUMN `device_token` VARCHAR(500) NULL DEFAULT NULL AFTER `current_point`,
+ADD COLUMN `device_token_updated_at` DATETIME NULL DEFAULT NULL AFTER `device_token`;
+
+~~~~~~~> 12-02-2026
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES ('90', '13', 'Transfer Points Report', 'redeem_transfer_points_report', '6', 'Active', '2026-02-12 15:37:43', current_timestamp());
+
+~~~~~~~> 09-11-2025
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES (NULL, '13', 'Share Points', 'redeem_share_points', '10', 'Active', '2025-12-23 15:23:49', '2025-12-23 15:23:49');
+
+~~~~~~~> 17-11-2025
+-- Add hierarchy and app login fields to redeem_roles table
+ALTER TABLE `redeem_roles` ADD `parent_role_id` INT(11) NULL DEFAULT NULL AFTER `name`;
+ALTER TABLE `redeem_roles` ADD `app_login_enabled` ENUM('Yes','No') NOT NULL DEFAULT 'No' AFTER `sequence`;
+
+-- Update sequence field if it doesn't exist (in case it's missing)
+-- ALTER TABLE `redeem_roles` ADD `sequence` INT(11) NOT NULL DEFAULT '0' AFTER `parent_role_id`;
+
+~~~~~~~> 11-11-2025
+ALTER TABLE `customer` ADD `redeem_user_id` INT(11) NULL DEFAULT NULL AFTER `inquiry_id`;
+ALTER TABLE `redeem_user` ADD `tbl_customer_id` INT(11) NULL DEFAULT NULL AFTER `company_id`;
+
+~~~~~~~> 05-11-2025
+#ImportNewTable ==> redeem_settings
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES (NULL, '13', 'Settings', 'redeem_setting-form', '10', 'Active', current_timestamp(), current_timestamp());
+~~~~~~~> 04-11-2025
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES (NULL, '13', 'Request For Gift', 'redeem_request_for_gift', '5', 'Active', current_timestamp(), current_timestamp());
+ALTER TABLE `redeem_user` ADD `current_point` INT(11) NOT NULL AFTER `pincode`;
+
+~~~~~~~> 03-11-2025
+#ImportNewTable ==> redeem_user_request_for_gift
+#ImportNewTable ==> redeem_app_banner
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES (NULL, '13', 'Banner', 'redeem_app_banner', '4', 'Active', current_timestamp(), current_timestamp());
+
+ALTER TABLE `redeem_user` ADD `address` VARCHAR(255) NULL DEFAULT NULL AFTER `profile_photo`, ADD `country_id` INT(11) NULL DEFAULT NULL AFTER `address`, ADD `state_id` INT(11) NULL DEFAULT NULL AFTER `country_id`, ADD `city_id` INT(11) NULL DEFAULT NULL AFTER `state_id`, ADD `pincode` VARCHAR(50) NULL DEFAULT NULL AFTER `city_id`;
+
+~~~~~~~> 01-11-2025
+#ImportNewTable ==> redeem_user
+INSERT INTO `main_menu` (`id`, `name`, `icon`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES ('13', 'Jeel Loyality', 'bx bx-cog', '13', 'Active', '2025-03-21 11:41:30', '2025-04-01 16:02:38');
+INSERT INTO `sub_menu` (`id`, `main_menu_id`, `name`, `link`, `order_by_display`, `status`, `created_at`, `updated_at`) VALUES (NULL, '13', 'Redeem Roles', 'redeem_roles.php', '1', 'Active', current_timestamp(), current_timestamp()), (NULL, '13', 'Gift Product Master', 'redeem_gift_product_master', '2', 'Active', current_timestamp(), current_timestamp()), (NULL, '13', 'Redeem App User', 'redeem_app_user', '3', 'Active', current_timestamp(), current_timestamp());
+
+~~~~~~~> 29-10-2025
+#ImportNewTable ==> redeem_roles 
+ALTER TABLE `redeem_roles` ADD `company_id` INT(11) NULL DEFAULT '0' AFTER `id`;
+
+#ImportNewTable ==> redeem_gift_product_master
+
+ALTER TABLE `customer_visit` ADD `no_of_per_day_order` TINYINT NOT NULL AFTER `visit_no`;
+ALTER TABLE `customer_visit` ADD `payment_collection` TINYINT NOT NULL AFTER `no_of_per_day_order`;
+
+
+======= (sagar-12-04-2025) 
+ALTER TABLE `expense_sub_category` ADD `is_deleted` ENUM('Yes','No') NOT NULL DEFAULT 'No' AFTER `select_type`;
+
+===========================> 11-04-2025 - Vijay Shekh Start
+
+ALTER TABLE `sales_management` ADD `created_from` ENUM('Web','App') NOT NULL DEFAULT 'Web' AFTER `created_by_type`;
+ALTER TABLE `sale_executive_tracking` ADD `current_datetime` DATETIME NULL DEFAULT NULL AFTER `app_address`;
+
+===========================> 11-04-2025 - Vijay Shekh End
+
+===========================> 11-04-2025

@@ -1,0 +1,10 @@
+*Work Report => 10-04-2025*
+
+=> Get Product API Done
+=> Get Customer API changes Done
+=> Customer ma last ma data add kariyo hoi a first ma show thavo joi aevu karva nu che - Done
+=> team Person, Industry type and Company Type na Drop down ma Comapny Wise data show thavo joi aevu karva nu che - Done
+=> Sales Related Call Done Around 5 to 7 (2 Meeting Schedule 1 is Today and Another is Tomorrow) 
+=> get status API Done
+=> Update Status API Done
+=> Quotation Creation for CRM Ahmedabad Client 

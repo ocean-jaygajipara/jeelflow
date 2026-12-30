@@ -1,0 +1,12 @@
+/image/*
+/vendor
+/uploads
+/apk
+# /uploads/*
+/composer.lock
+crons/log/*.log
+log/*.log
+root/doNotCommit/*
+root/config.php
+*.tar
+/rk01-11-2026.zip

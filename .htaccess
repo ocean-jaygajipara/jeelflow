@@ -1,0 +1,16 @@
+# RewriteEngine On
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Define custom 404 error page
+ErrorDocument 404 /404.php
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Ensure the file exists (prevent errors)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rewrite rule to remove .php extension
+RewriteRule ^([^\.]+)$ $1.php [L]
