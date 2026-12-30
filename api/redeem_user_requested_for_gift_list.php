@@ -8,7 +8,16 @@ $response['data'] = (object)array();
 
 try {
     extract($_REQUEST);
-    $company_id = trim($_REQUEST['company_id']);
+    $company_id = isset($_REQUEST['company_id']) ? trim($_REQUEST['company_id']) : '';
+
+    $login_user_id = '';
+    if (!empty($_REQUEST['login_user_id'])) {
+        $login_user_id = trim($_REQUEST['login_user_id']);
+    } elseif (!empty($_REQUEST['request_user_id'])) {
+        $login_user_id = trim($_REQUEST['request_user_id']);
+    } elseif (!empty($_REQUEST['user_id'])) {
+        $login_user_id = trim($_REQUEST['user_id']);
+    }
 
     if (empty($company_id)) {
         $response['statusCode'] = '400';
@@ -16,11 +25,21 @@ try {
         $response['data'] = (object)array();
         goto gotoExit;
     }
-    $query = "SELECT * FROM `redeem_user_request_for_gift` where company_id ='" . $company_id . "' ORDER BY id DESC";
+
+    if (empty($login_user_id)) {
+        $response['statusCode'] = '400';
+        $response['message'] = 'Login user id is required';
+        $response['data'] = (object)array();
+        goto gotoExit;
+    }
+
+    $company_id_int = (int)$company_id;
+    $login_user_id_int = (int)$login_user_id;
+    $query = "SELECT * FROM `redeem_user_request_for_gift` WHERE company_id = '" . $company_id_int . "' AND request_user_id = '" . $login_user_id_int . "' AND is_deleted = 'No' ORDER BY id DESC";
     $redeemUserRequestGift = $ai_db->aiGetQueryObj($query);
     $response['statusCode'] = "200";
     $response['message'] = "Your gift request list.";
-    $response['data'] = (object)array();
+    $response['data'] = array();
     if ($redeemUserRequestGift && count($redeemUserRequestGift) > 0 && isset($redeemUserRequestGift['0'])) {
         $response['message'] = "Login user profile detail.";
 
