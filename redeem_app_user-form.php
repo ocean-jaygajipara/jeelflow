@@ -92,6 +92,10 @@ if ($_POST['mode'] && isset($_POST['mode'])) {
         }
 
         // echo $modelQuery; echo "<pre>"; print_r($_REQUEST); print_r($_FILES);  exit();
+        // Create upload folders recursively (aiUpload only does mkdir without recursive)
+        if (!is_dir($imageUrl1)) mkdir($imageUrl1, 0777, true);
+        if (!is_dir($imageUrl2)) mkdir($imageUrl2, 0777, true);
+
         $aadhar_image_1_path = $_REQUEST['aadhar_image_1_old'];
         if ($_FILES['aadhar_image_1']['error'] == 0) {
             $aadhar_image_1_path = $ai_core->aiUpload($_FILES['aadhar_image_1'], $imageUrl1, 'image', $_POST['aadhar_image_1_old']);
@@ -106,7 +110,7 @@ if ($_POST['mode'] && isset($_POST['mode'])) {
         }
 
         $profile_photo_path = $_REQUEST['profile_photo_old'];
-        if ($_FILES['aadhar_image_2']['error'] == 0) {
+        if ($_FILES['profile_photo']['error'] == 0) {
             $profile_photo_path = "";
             $profile_photo_path = $ai_core->aiUpload($_FILES['profile_photo'], $imageUrl2, 'image', $_POST['profile_photo_old']);
             $profile_photo_path = $imageUrl2 . $profile_photo_path;
