@@ -136,13 +136,6 @@ include('root/config.php');
 <body>
     <div class="pp-wrapper">
 
-        <!-- Logo -->
-        <div class="pp-logo">
-            <a href="index.php">
-                <img src="image/jf-logo-dark.png" alt="<?php echo SITE_TITLE; ?>">
-            </a>
-        </div>
-
         <!-- Card -->
         <!-- <div class="pp-card">
             <h1>Privacy Policy</h1>
@@ -392,10 +385,6 @@ include('root/config.php');
     <p>
         By using JeelFlow Partner, you agree to this Privacy Policy.
     </p>
-
-    <a href="index.php" class="pp-back">
-        <i class="ri-arrow-left-line"></i> Back to Login
-    </a>
 </div>
 
         <!-- Footer -->

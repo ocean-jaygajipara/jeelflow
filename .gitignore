@@ -1,6 +1,6 @@
-/image/*
 /vendor
-/uploads
+/uploads/*
+!/uploads/.gitkeep
 /apk
 # /uploads/*
 /composer.lock
