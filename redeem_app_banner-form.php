@@ -15,13 +15,13 @@ $currentYear = date("Y");
 $currentMonth = strtolower(date("F"));
 
 $imageUrl1 = "uploads/redeem/banner/";
-if (!is_dir($imageUrl1)) mkdir($imageUrl1);
+if (!is_dir($imageUrl1)) mkdir($imageUrl1, 0777, true);
 
 $imageUrl1 .= "{$currentYear}/";
-if (!is_dir($imageUrl1)) mkdir($imageUrl1);
+if (!is_dir($imageUrl1)) mkdir($imageUrl1, 0777, true);
 
 $imageUrl1 .= "{$currentMonth}/";
-if (!is_dir($imageUrl1)) mkdir($imageUrl1);
+if (!is_dir($imageUrl1)) mkdir($imageUrl1, 0777, true);
 
 
 $currentUrl = $_SERVER['HTTP_REFERER'];
