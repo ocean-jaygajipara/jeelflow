@@ -558,6 +558,11 @@
                                     <a href="redeem_transfer_points_report" class="nav-link">Transfer Points Report</a>
                                 </li>
                             <?php } ?>
+                            <?php if ($ai_core->hasPermission($_SESSION['company_id'], $_SESSION['role_id'], MAIN_MENU_JEEL_LOYALITY, SUB_MENU_REDEEM_FEEDBACK_REVIEW, 'view_flag')) { ?>
+                                <li class="nav-item">
+                                    <a href="redeem_feedback_review" class="nav-link">Feedback Review</a>
+                                </li>
+                            <?php } ?>
                             <?php if ($ai_core->hasPermission($_SESSION['company_id'], $_SESSION['role_id'], MAIN_MENU_JEEL_LOYALITY, SUB_MENU_REDEEM_ROLE, 'view_flag')) { ?>
                                 <li class="nav-item">
                                     <a href="redeem_roles" class="nav-link">Redeem Roles</a>
