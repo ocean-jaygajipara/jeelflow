@@ -53,6 +53,15 @@ try {
             }
             $redeemUserRequestGiftSignle['dispatch_image'] = !empty($redeemUserRequestGiftSignle['dispatch_image']) ? SITE_URL . $redeemUserRequestGiftSignle['dispatch_image'] : '';
 
+            $reviewId = null;
+            if (!empty($redeemUserRequestGiftSignle['redeem_product_id'])) {
+                $reviewIdValue = $ai_db->aiGetDirectValue('redeem_feedback_review', 'id', " company_id = '" . $company_id_int . "' AND product_id = '" . (int)$redeemUserRequestGiftSignle['redeem_product_id'] . "' AND redeem_user_id = '" . $login_user_id_int . "' AND is_deleted = 'No' ORDER BY id DESC");
+                if (!empty($reviewIdValue)) {
+                    $reviewId = (string)$reviewIdValue;
+                }
+            }
+            $redeemUserRequestGiftSignle['review_id'] = $reviewId;
+
             if (isset($redeemUserRequestGiftSignle['redeem_product_id'])) {
                 
                 $redeemUserRequestGiftSignle['redeem_product_detail'] = $ai_db->aiGetDirectValue('redeem_gift_product_master', '*', ' company_id ="' . $company_id . '" AND id="' . $redeemUserRequestGiftSignle['redeem_product_id'] . '"');
