@@ -121,15 +121,12 @@ try {
         $userName = isset($userRow['name']) ? $userRow['name'] : '';
         sendRegisterOtpEmail($email, $userName, $newOtp);
 
-        $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
-        $isLocal = (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false);
-
         $response['statusCode'] = '200';
         $response['message'] = 'OTP resent to your email successfully.';
         $response['data'] = (object)[
             'email' => $email,
             'otp_sent' => true,
-            'otp' => $isLocal ? $newOtp : null
+            'otp' => $newOtp
         ];
         goto gotoExit;
     }
@@ -267,9 +264,6 @@ try {
 
     sendRegisterOtpEmail($email, $nameVal, $generatedOtp);
 
-    $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
-    $isLocal = (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false);
-
     $response['statusCode'] = '200';
     $response['message'] = 'OTP sent to your email. Please verify OTP to complete registration.';
     $response['data'] = (object)[
@@ -279,7 +273,7 @@ try {
         'mobile_no' => $mobile_no,
         'status' => 'verify-pending',
         'otp_sent' => true,
-        'otp' => $isLocal ? $generatedOtp : null
+        'otp' => $generatedOtp
     ];
     goto gotoExit;
 } catch (Exception $e) {
