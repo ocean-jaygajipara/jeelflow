@@ -57,38 +57,10 @@ try {
             $response['data'] = (object)array();
             goto gotoExit;
         } else {
-            // Auto-register user as Partner role
-            // Get Partner role ID
-            $partnerRole = $ai_db->aiGetDirectValue("redeem_roles", '*', " company_id = '" . $company_id . "' AND name = 'Partner' AND is_deleted = 'No' AND status = 'Active'", false);
-            
-            if (!$partnerRole || !isset($partnerRole['id'])) {
-                $response['statusCode'] = "400";
-                $response['message'] = "Partner role not found in system. Please contact admin.";
-                $response['data'] = (object)array();
-                goto gotoExit;
-            }
-            
-            $partnerRoleId = $partnerRole['id'];
-            
-            // Auto-register user as Partner with verify-pending status
-            $insertQuery = "INSERT INTO `redeem_user` SET 
-                `company_id` = '" . $company_id . "',
-                `mobile_no` = '" . $mobile_no . "',
-                `redeem_role_id` = '" . $partnerRoleId . "',
-                `status` = 'verify-pending',
-                `created_at` = '" . date('Y-m-d H:i:s') . "'";
-            
-            $ai_db->aiQuery($insertQuery);
-            
-            // Get the newly created user
-            $checkRedeemUserExist = $ai_db->aiGetDirectValue('redeem_user', '*', " company_id ='" . $company_id . "' AND mobile_no ='" . $mobile_no . "' AND is_deleted = 'No' ");
-            
-            if (count($checkRedeemUserExist) == 0) {
-                $response['statusCode'] = "400";
-                $response['message'] = "Failed to register user. Please try again.";
-                $response['data'] = (object)array();
-                goto gotoExit;
-            }
+            $response['statusCode'] = "400";
+            $response['message'] = "This mobile number is not registered. Please register first.";
+            $response['data'] = (object)array();
+            goto gotoExit;
         }
     }
 
