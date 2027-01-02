@@ -19,6 +19,9 @@ try {
     }
     // Use reusable function to get formatted user data
     $userData = getFormattedRedeemUserData($ai_db, $company_id, $mobile_no, $login_user_id);
+    if (!empty($userData) && isset($userData['otp'])) {
+        unset($userData['otp']);
+    }
     
     $response['statusCode'] = "200";
     if (!empty($userData)) {
