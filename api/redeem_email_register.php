@@ -88,9 +88,56 @@ try {
             goto gotoExit;
         }
 
-        $updateQuery = "UPDATE `redeem_user` SET
-            `status` = 'Active',
-            `updated_at` = '" . date('Y-m-d H:i:s') . "'
+        $nameVal = isset($_REQUEST['name']) ? mysqli_real_escape_string($ai_conn, trim($_REQUEST['name'])) : '';
+        $aadharVal = isset($_REQUEST['aadhar_number']) ? mysqli_real_escape_string($ai_conn, trim($_REQUEST['aadhar_number'])) : '';
+        $addressVal = isset($_REQUEST['address']) ? mysqli_real_escape_string($ai_conn, trim($_REQUEST['address'])) : '';
+        $countryVal = isset($_REQUEST['country_id']) && $_REQUEST['country_id'] !== '' ? (int)$_REQUEST['country_id'] : 0;
+        $stateVal = isset($_REQUEST['state_id']) && $_REQUEST['state_id'] !== '' ? (int)$_REQUEST['state_id'] : 0;
+        $cityVal = isset($_REQUEST['city_id']) && $_REQUEST['city_id'] !== '' ? (int)$_REQUEST['city_id'] : 0;
+        $pincodeVal = isset($_REQUEST['pincode']) ? mysqli_real_escape_string($ai_conn, trim($_REQUEST['pincode'])) : '';
+        $roleVal = !empty($_REQUEST['redeem_role_id']) ? (int)$_REQUEST['redeem_role_id'] : 0;
+
+        $currentYear = date('Y');
+        $currentMonth = strtolower(date('F'));
+        $uploadDir = '../';
+
+        $currentStatus = isset($userRow['status']) ? trim($userRow['status']) : '';
+        $nextStatus = ($currentStatus === 'Active') ? 'Active' : 'verify-pending';
+        $updateFields = "`status` = '" . $nextStatus . "', `updated_at` = '" . date('Y-m-d H:i:s') . "'";
+        if ($nameVal !== '') $updateFields .= ", `name` = '" . $nameVal . "'";
+        if ($aadharVal !== '') $updateFields .= ", `aadhar_number` = '" . $aadharVal . "'";
+        if ($addressVal !== '') $updateFields .= ", `address` = '" . $addressVal . "'";
+        if ($countryVal > 0) $updateFields .= ", `country_id` = '" . $countryVal . "'";
+        if ($stateVal > 0) $updateFields .= ", `state_id` = '" . $stateVal . "'";
+        if ($cityVal > 0) $updateFields .= ", `city_id` = '" . $cityVal . "'";
+        if ($pincodeVal !== '') $updateFields .= ", `pincode` = '" . $pincodeVal . "'";
+        if ($roleVal > 0) $updateFields .= ", `redeem_role_id` = '" . $roleVal . "'";
+
+        if (isset($_FILES['aadhar_image_1']) && $_FILES['aadhar_image_1']['error'] === 0) {
+            $path = "uploads/redeem/user-detail/aadhar/{$currentYear}/{$currentMonth}/";
+            $aadhar_image_1 = dynamicUploadImage($uploadDir . $path, $_FILES['aadhar_image_1'], $path, 'aadhar-image-1');
+            if (!empty($aadhar_image_1)) {
+                $updateFields .= ", `aadhar_image_1` = '" . mysqli_real_escape_string($ai_conn, $aadhar_image_1) . "'";
+            }
+        }
+
+        if (isset($_FILES['aadhar_image_2']) && $_FILES['aadhar_image_2']['error'] === 0) {
+            $path = "uploads/redeem/user-detail/aadhar/{$currentYear}/{$currentMonth}/";
+            $aadhar_image_2 = dynamicUploadImage($uploadDir . $path, $_FILES['aadhar_image_2'], $path, 'aadhar-image-2');
+            if (!empty($aadhar_image_2)) {
+                $updateFields .= ", `aadhar_image_2` = '" . mysqli_real_escape_string($ai_conn, $aadhar_image_2) . "'";
+            }
+        }
+
+        if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === 0) {
+            $path = "uploads/redeem/user-detail/{$currentYear}/{$currentMonth}/";
+            $profile_photo = dynamicUploadImage($uploadDir . $path, $_FILES['profile_photo'], $path, 'profile-photo');
+            if (!empty($profile_photo)) {
+                $updateFields .= ", `profile_photo` = '" . mysqli_real_escape_string($ai_conn, $profile_photo) . "'";
+            }
+        }
+
+        $updateQuery = "UPDATE `redeem_user` SET " . $updateFields . "
             WHERE `id` = '" . (int)$userRow['id'] . "' AND `company_id` = '" . $company_id_int . "'";
         $ai_db->aiQuery($updateQuery);
 
